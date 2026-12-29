@@ -1,0 +1,408 @@
+\documentclass[11pt,a4paper]{article}
+\setlength{\textwidth}{150mm}
+\setlength{\textheight}{243mm}
+\setlength{\oddsidemargin}{\dimexpr30mm-1in\relax}
+\setlength{\topmargin}{\dimexpr26mm-1in-\headheight-\headsep\relax}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\usepackage{amsmath,amssymb,amsthm}
+\pdfinfo{/Title (Illuminating unconditional cap bodies by a single plane rotation)}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr {/Border [0 0 0]}
+  user {/Subtype /Link /A << /S /URI /URI (#1) >>}#2\pdfendlink}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/pdf/#1}{arXiv:#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Illuminating unconditional cap bodies\\[4pt] by a single plane rotation\par}
+
+{\par\smallskip\centering\normalsize Zhaoqing Wang (Rueco)\par}
+\end{center}
+\begin{abstract}
+We prove that every unconditional cap body in $\R^d$ can be illuminated by
+an orthonormal basis and its negatives, and that $2d$ directions are sharp
+in every dimension $d\ge2$. This proves a conjecture of Bezdek, Ivanov and
+Strachan. We specify a plane for each dimension. For each body, every
+sufficiently small nonzero rotation of the coordinate basis in this plane
+works in either sense. The angle bound depends only on the dimension
+and the maximum norm of the axial tips, if any.
+A rank-two skew-symmetric matrix resolves all tangencies simultaneously.
+Projection onto the cube gives a uniform estimate even for tips arbitrarily
+close to tangency.
+\end{abstract}
+
+\section{The rotation theorem}
+
+Let $B$ be the closed Euclidean unit ball in $\R^d$, $S=\partial B$ and
+$e_1,\ldots,e_d$ the coordinate vectors. A \emph{cap body} is a convex union
+\[
+ K=B\cup\bigcup_{x\in X}K_x,\qquad K_x=\conv(B\cup\{x\}),
+\]
+where $X$ is a finite subset of $\R^d\setminus B$ \cite[Definition~1]{BIS}.
+In the segment model of \cite[Definition~1]{IS}, we take
+$K=\conv(B\cup X)$, where $X\subseteq\R^d\setminus B$ is at most countable
+and $[x,y]\cap B\ne\varnothing$ for all distinct $x,y\in X$.
+The definition in \cite[Section~1.6, p.~9]{I} gives the finite case of
+this model after discarding any listed points in $B$.
+A \emph{tip} is an extreme point of $K$ outside $B$.
+We call $K$ \emph{unconditional} if each coordinate reflection preserves
+it. No permutation symmetry is required.
+
+We use $u\in S$ for the direction towards a light source. Its rays
+illuminate $p\in\partial K$ if $p-tu\in\operatorname{int} K$ for some $t>0$.
+Convexity then gives the same inclusion for every smaller positive step.
+Write $I(K)$ for the minimum number of sources illuminating $\partial K$.
+
+\begin{theorem}\label{thm}
+For $d\ge2$ put
+\[
+ a=(1,\ldots,1)^\top,\quad v=(1,2,4,\ldots,2^{d-1})^\top,\quad
+ P=\operatorname{span}\{a,v\},\quad
+ \omega=\left(\sum_{i<j}(v_i-v_j)^2\right)^{1/2}.
+\]
+Let $R_\theta$ rotate $P$ by $\theta$ in the orientation of $(a,v)$ and fix
+$P^\perp$ pointwise. For an unconditional cap body $K$ in either model let
+$L$ be the largest norm of a tip on a coordinate axis, with $L=1$ if
+there is no such tip. Then
+\begin{equation}\label{window}
+ 0<|\theta|<\min\left\{\frac{1}{2\omega\sqrt d},\,\arcsin\frac1L\right\}
+ \quad\Longrightarrow\quad
+ \{\pm R_\theta e_i:1\le i\le d\}\ \text{illuminates }K .
+\end{equation}
+In each model the maximum of $I(K)$ over this class is $2d$.
+\end{theorem}
+
+For $d\ge5$, Bezdek, Ivanov and Strachan proved the bound $4d$ and
+conjectured $2d$ \cite[Theorem~8 and Conjecture~9]{BIS}. The conjecture
+is numbered 10 in the journal version. Ivanov also asked for sharpness
+\cite[p.~64, Conjecture~39]{I}. Unless otherwise indicated, section,
+page and result numbers for articles refer to the arXiv versions
+listed in the bibliography.
+
+The planar bound is classical \cite[p.~2]{BIS}. Ivanov and Strachan \cite[Theorems~3
+and~4]{IS} obtained sharp bounds of six for centrally symmetric cap bodies
+in dimension three and eight for unconditional cap bodies in dimension four.
+Their constructions use mutually orthogonal great spheres. Arman, Kaire
+and Prymak proved the bound of six without symmetry in dimension three
+\cite[Theorem~2]{AKP3} and the $2^d$ bound for general finite cap
+bodies in higher dimensions \cite[Theorems~1 and~2]{AKP}.
+Central symmetry alone permits exponential growth of the illumination
+number \cite{N,ABPR}.
+
+The plane in Theorem~\ref{thm} is chosen before the body. Only the axial
+tips enter the angle restriction beyond the dimension. We first reduce
+illumination to strict inequalities at the tips. We then explain how the
+individual perturbations considered in \cite[Chapter~6]{I} can be coupled
+by a single rotation.
+
+\section{From tips to the whole boundary}
+
+\begin{lemma}\label{tips}
+In either model $K$ is compact and is the union of $B$ and the sets $K_x$
+over its tips. Any two distinct tips are joined by a segment meeting $B$.
+In the countable model the tips are precisely the points of $X$.
+\end{lemma}
+\begin{proof}
+For any $x$ outside $B$ put $D_x=\{n\in S:n\cdot x>1\}$.
+Then $D_x\cap D_y=\varnothing$ exactly when $[x,y]$ meets $B$.
+Indeed, a common direction gives projection greater than one on the entire
+segment. Conversely, if the segment misses $B$, its point $p$ nearest the
+origin satisfies $p\cdot x,p\cdot y\ge\norm p^2$ by minimality along the
+segment. Thus $p/\norm p$ belongs to both caps.
+
+In the finite union remove any $x\in K_y$ with $y\ne x$, one at a time.
+This preserves the union since $K_x\subseteq K_y$. Each remaining $x$
+has a neighbourhood meeting only its own summand, by finiteness and
+compactness. It is extreme in $K_x$, since it uniquely maximizes
+$w\mapsto x\cdot w$ there. A chord of $K$ containing $x$ in its relative
+interior could be shortened into that neighbourhood, so $x$ is extreme
+in $K$. Every extreme point outside $B$ must likewise be the apex of
+a summand containing it.
+
+Whenever the support value in a unit direction exceeds one, each maximizing
+summand contributes only its apex to the exposed face. A finite convex
+face is a singleton. On $D_x$ the unique maximizing tip is locally constant
+by the strict comparisons among finitely many candidates. The cap $D_x$
+is connected by normalized line segments. Moreover, $x$ lies outside the
+compact convex hull of $B$ and the other remaining tips by extremality.
+Strict separation gives a direction in $D_x$ in which $x$ maximizes.
+Hence $x$ maximizes throughout $D_x$, so these open caps are disjoint.
+
+Conversely, assume the segment condition. In a finite convex combination,
+combine two exterior points $x,y$ into a point of $[x,y]$. For
+$b\in[x,y]\cap B$ this point lies on $[x,b]$ or $[b,y]$, so one exterior
+point can be eliminated. Iteration proves the union formula. Each $x\in X$
+is uniquely exposed by every $n\in D_x$, since all other points of $X$
+have projection at most one. The union gives no other exterior extreme
+points.
+
+In the segment model, for every $\varepsilon>0$ the points of $X$
+of norm at least $1+\varepsilon$
+give disjoint open caps of angular radius at least
+$\arccos(1/(1+\varepsilon))$. Finite surface area allows only finitely
+many of them. All other summands lie in $(1+\varepsilon)B$.
+Taking $\varepsilon=1$ gives boundedness. If a sequence in the union
+converges to $p\notin B$, take $\varepsilon=(\norm p-1)/2$. The sequence
+eventually lies outside $(1+\varepsilon)B$, hence in a finite union
+of compact summands. That union contains $p$.
+All limits in $B$ already belong to the union.
+\end{proof}
+
+\begin{lemma}\label{light}
+For a tip $x$ put $z=x/\sqrt{\norm x^2-1}$. A source $u\in S$ illuminates
+$x$ exactly when $u\cdot z>1$. An orthonormal basis $(q_i)$ and its
+negatives illuminate $K$ exactly when every tip satisfies
+\begin{equation}\label{strict}
+ \max_i |q_i\cdot z|>1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The unit outer normals at $x$ form $\overline{D_x}$. Indeed $x$ maximizes
+in every direction of $D_x$ by the preceding proof, hence on its closure,
+and the ball excludes all other directions. This closed cap has centre
+$c=x/\norm x$ and angular radius $\alpha=\arccos(1/\norm x)$.
+If $x-tu$ is interior, every such normal $n$ satisfies $n\cdot u>0$.
+The largest angle with $u$ in the cap is
+$\min\{\pi,\angle(c,u)+\alpha\}$, as seen on a great circle through
+$c$ and $u$. Thus $u\cdot c>\sin\alpha$, or $u\cdot z>1$.
+Conversely, this inequality gives $t=u\cdot x>\sqrt{\norm x^2-1}$,
+so $\norm{x-tu}^2=\norm x^2-t^2<1$.
+
+Every $p\in S$ has positive inner product with a signed basis vector
+and can therefore be moved into the open ball. By Lemma~\ref{tips} any
+boundary point outside $B$ has the form $\lambda x+(1-\lambda)b$ with
+$b\in B$ and $0<\lambda\le1$. Moving it by $-\lambda tu$ puts it in
+the open ball whenever $x-tu$ is there.
+\end{proof}
+
+\section{Resolving the tangencies}
+
+If $x_i\ne0$, reflecting the tip $x$ in the $i$th coordinate hyperplane
+gives a distinct tip. The midpoint of their segment is its point nearest
+the origin. Lemma~\ref{tips} yields
+\begin{equation}\label{gap}
+ \norm x^2-x_i^2\le1,\qquad |z_i|\ge1\quad\text{whenever }z_i\ne0.
+\end{equation}
+Since $\norm z>1$, the only tips missed by the signed coordinate basis
+are those for which $z$ is a vector
+\begin{equation}\label{tern}
+ s\in\{-1,0,1\}^d,\qquad J=\{i:s_i\ne0\},\qquad k=|J|\ge2 .
+\end{equation}
+This is the tangency classification of \cite[Section~4]{IS} in the
+coordinates of Lemma~\ref{light}. The normal cap has centre $s/\sqrt k$
+and radius $\arcsin(1/\sqrt k)$. The open cap of sources has the same
+centre and radius $\arccos(1/\sqrt k)$, as in the proof of
+\cite[Lemma~13]{BIS}.\footnote{In the specified preprint the statement of
+Lemma~13 prints $\arccos(1/k)$. Its proof gives $\arccos(1/\sqrt k)$.}
+For comparison, the covering radius of the signed basis is
+$\arccos(1/\sqrt d)$ since $\min_{u\in S}\max_i|u_i|=1/\sqrt d$.
+For $k<d$ the sum of this radius and the normal cap radius exceeds
+$\pi/2$, outside the radius condition of the X-ray criterion in
+\cite[Lemma~2.4]{BK}.
+
+Bezdek, Ivanov and Strachan use two perturbations of each axis and
+their negatives \cite[Section~7, Lemma~15]{BIS}. To see what is needed
+with just one pair, fix a unit vector $n_i\perp e_i$ and let
+$q_i(\varphi)=e_i\cos\varphi+n_i\sin\varphi$. For $i\in J$ and
+sufficiently small $\varphi>0$, the sign of $s\cdot q_i(\varphi)$ is
+$s_i$. Consequently
+\[
+ |s\cdot q_i(\varphi)|>1
+ \quad\Longleftrightarrow\quad
+ s_i(s\cdot n_i)>\frac{1-\cos\varphi}{\sin\varphi}
+ =\tan(\varphi/2).
+\]
+For fixed $s,n_i$ the pair $\pm q_i(\varphi)$ illuminates the tip for all sufficiently
+small positive angles precisely when $s_i(s\cdot n_i)>0$. For $i\notin J$
+the projection tends to zero. This is Ivanov's sign test for a fixed
+tangent and sufficiently small angles \cite[Claim~41 and Sections~6.2
+and~9.1.3]{I}.\footnote{We use the parametrization tending to $e_i$
+in \cite[eqs.~(6.23)--(6.24) and p.~94]{I}. Equations (6.1) and (6.21)
+there interchange sine and cosine.}
+We will prescribe the velocities of all the axes together. Their speeds
+under a plane rotation may differ.
+
+\begin{lemma}\label{gain}
+Set $A=av^\top-va^\top$ with $a,v$ as in Theorem~\ref{thm}.
+For every $s$ in \eqref{tern}, the integers $g_i=s_i(As)_i$ include
+both a value at least $1$ and a value at most $-1$.
+\end{lemma}
+\begin{proof}
+Skew-symmetry gives $\sum_i g_i=s^\top As=0$. Write
+$U=a\cdot s$ and $V=v\cdot s$. If all $g_i$ vanish then
+$V=v_iU$ for every $i\in J$. Two distinct indices in $J$ give $U=0$
+and then $V=0$. But for $m=\max J$,
+\[
+ |V|\ge 2^{m-1}-\sum_{j<m}2^{j-1}=1 .
+\]
+Thus both signs occur, necessarily on $J$.
+\end{proof}
+
+For a qualitative existence proof in the finite model one could also
+choose a generic skew-symmetric matrix. For each $s$ the equations
+$s_i(As)_i=0$ for all $i$ define a proper linear subspace of that
+matrix space, as a single skew pair of entries inside $J$ shows.
+These finitely many proper subspaces cannot cover the space. For $A$
+outside their union the zero sum gives gains of both signs along
+$\exp(tA)s$, and continuity preserves all
+strict inequalities at the remaining finitely many tips. Lemma~\ref{gain}
+provides an explicit matrix of rank two. The following estimate removes
+any dependence on the individual margins at nonaxial tips.
+
+\section{A uniform angle and sharpness}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Apply Gram--Schmidt to $(a,v)$ to obtain the ordered orthonormal pair
+$(b,f)$. Since $\omega^2=d\norm v^2-(a\cdot v)^2$, we have
+\[
+ H=A/\omega=bf^\top-fb^\top,\qquad
+ Q=R_\theta^\top=\exp(\theta H),\qquad (Qz)_i=(R_\theta e_i)\cdot z .
+\]
+Indeed $Hb=-f$, $Hf=b$ and $H$ vanishes on $P^\perp$. The velocity of
+the $i$th axis at zero is $-He_i$. The derivative of
+$s_i\big((R_\theta e_i)\cdot s\big)$ at zero is $g_i/\omega$.
+Since $\norm H_{\mathrm{op}}=1$, both the first and second derivatives
+of $\exp(tH)w$ have norm at most $\norm w$. Integration gives
+\begin{equation}\label{err}
+ \norm{(Q-I)w}\le|\theta|\norm w,\qquad
+ \norm{(Q-I-\theta H)w}\le\tfrac12\theta^2\norm w .
+\end{equation}
+
+Consider a nonaxial tip and suppose \eqref{strict} fails. Then
+$Qz\in C=[-1,1]^d$ and $\norm z=\norm{Qz}\le\sqrt d$.
+Put $s_i=\sgn(z_i)$, taking $\sgn(0)=0$. By \eqref{gap} clipping
+each coordinate of $z$ to $[-1,1]$ gives exactly $s$. This is the
+nearest point of $C$ to $z$, so
+\begin{equation}\label{clip}
+ \norm{z-s}\le\norm{z-Qz}\le|\theta|\sqrt d .
+\end{equation}
+The vector $s$ satisfies \eqref{tern}. Choose $i\in J$ with
+$\theta g_i\ge|\theta|$ by Lemma~\ref{gain}. Expanding $Qz$ and
+splitting $Hz=Hs+H(z-s)$, we obtain from \eqref{err} and \eqref{clip}
+\begin{align*}
+ s_i(Qz)_i
+ &\ge s_i z_i+\theta g_i/\omega
+       -|\theta|\norm{z-s}-\tfrac12\theta^2\norm z\\
+ &\ge 1+\frac{|\theta|}{\omega}-\tfrac32\theta^2\sqrt d
+ >1
+\end{align*}
+for $0<|\theta|<1/(2\omega\sqrt d)$. This contradicts $Qz\in C$.
+The winning index can depend on the tip and the sense of rotation.
+
+There is at most one tip on each coordinate ray by Lemma~\ref{tips}.
+For $x=\pm r e_j$, $1<r\le L$, the component orthogonal to $P$ is fixed,
+so \eqref{window} gives
+\[
+ e_j\cdot R_\theta e_j\ge\cos\theta>
+ \sqrt{1-L^{-2}}\ge\sqrt{1-r^{-2}} .
+\]
+This proves \eqref{strict} also for axial tips. Lemma~\ref{light} now
+gives the upper bound.
+
+For sharpness take all $2d$ tips $\pm\sqrt2\,e_i$. This extends the
+regular octahedron example of Ivanov and Strachan \cite{IS}, also discussed in \cite[pp.~2 and~4]{AKP3}. Opposite tips are joined
+through the origin and each other pair has midpoint on $S$. Hence the
+segment condition holds, and Lemma~\ref{tips} gives a finite convex union.
+To illuminate a tip, a unit source must have the corresponding signed
+coordinate strictly larger than $1/\sqrt2$. It can meet at most one of
+these requirements. The signed coordinate basis meets them all.
+\end{proof}
+
+\section{Limits of the construction}
+
+\paragraph{The angle.}
+No fixed signed orthonormal basis works for the entire class. Unless
+$(q_i)$ is a signed permutation of the coordinate basis, some $j$ has
+$M=\max_i|e_j\cdot q_i|<1$. Taking only the tips $\pm r e_j$ with
+$r>1/\sqrt{1-M^2}$ violates \eqref{strict}. A signed permutation misses
+the four tips $\pm e_1\pm e_2$ with independent signs. These are admissible
+since each pair has midpoint in $B$. In dimension two even the axial
+endpoint can fail. For $0<|\theta|<1/(2\sqrt2)$ take $r=1/\sin|\theta|$
+and the tips $\pm r e_1$. The largest absolute projection of $e_1$
+on the rotated axes is $\cos\theta=\sqrt{1-r^{-2}}$, giving only tangency.
+
+\paragraph{The plane.}
+For $d\ge3$ a rotation in the first two coordinate directions misses
+$e_1+e_3$ in the four-tip example $\pm e_1\pm e_3$ at every angle.
+The third projection stays equal to one and no other projection exceeds
+one in absolute value. Even in the construction $P=\operatorname{span}\{a,v\}$,
+distinct weights alone do not suffice. In dimension four let
+$v=(1,2,3,4)^\top$ and $s=(1,-1,-1,1)^\top$. Then $s\perp P$, so the
+rotation fixes $s$. Take as tips all coordinate sign changes of $s/\sqrt3$.
+Any two distinct tips have midpoint of norm at most one, and the tip
+$s/\sqrt3$ gives $z=s$. Thus this plane fails for a realizable tangency.
+
+\paragraph{Discarding one family of sources.}
+In \cite[Lemma~15]{BIS} the positive representatives of one family
+have one coordinate $C=\cos\varphi$ and all others
+$D=\sin\varphi/\sqrt{d-1}$. The other family replaces $D$ by $-D$.
+For $0<\varphi<\pi/2$ the largest absolute projection of $e_1-e_2$
+on the first family is $|C-D|<1$. This tip occurs among $\pm e_1\pm e_2$.
+For the second family the absolute projections of $e_1+e_2$ are
+$|C-D|$ at indices 1 and 2 and $2D$ at all remaining indices.
+If $d=2$ or $2D\le1$, this family and its negatives miss that tip
+of the same example. Otherwise $d\ge3$ and $2D>1$, so
+$C^2=1-(d-1)D^2<1/2$ and $D\le1/\sqrt2$. They then miss
+$\sqrt2\,e_1$ in the sharpness example. Thus for every fixed angle
+in this interval, each family together with its negatives fails on
+some unconditional cap body. The example may depend on the angle
+and the family.
+
+\begin{thebibliography}{ABPR}
+\small\raggedright
+\bibitem[ABPR]{ABPR}
+A.~Arman, A.~Bondarenko, A.~Prymak and D.~Radchenko,
+On a Gallai-type problem and illumination of spiky balls and cap bodies,
+\doi{10.1112/mtk.70017}{\emph{Mathematika} \textbf{71} (2025), e70017}.
+\arx{2408.01341v1}.
+
+\bibitem[AKP1]{AKP3}
+A.~Arman, J.~S.~Kaire and A.~Prymak,
+Illumination number of 3-dimensional cap bodies,
+\doi{10.1016/j.disc.2026.115025}{\emph{Discrete Math.} \textbf{349} (2026), 115025}.
+\arx{2507.08712v2}.
+
+\bibitem[AKP2]{AKP}
+A.~Arman, J.~S.~Kaire and A.~Prymak,
+Hadwiger's conjecture for cap bodies,
+\arx{2510.25968v3} (2026).
+
+\bibitem[BIS]{BIS}
+K.~Bezdek, I.~Ivanov and C.~Strachan,
+Illuminating spiky balls and cap bodies,
+\doi{10.1016/j.disc.2022.113135}{\emph{Discrete Math.} \textbf{346} (2023), 113135}.
+\arx{2204.04561v1}.
+
+\bibitem[BK]{BK}
+K.~Bezdek and Gy.~Kiss,
+On the X-ray number of almost smooth convex bodies and of convex bodies
+of constant width,
+\doi{10.4153/CMB-2009-037-0}{\emph{Canad. Math. Bull.} \textbf{52} (2009), 342--348}.
+\arx{0903.4830v1}.
+
+\bibitem[I]{I}
+I.~Ivanov,
+\doi{10.11575/prism/51075}{\emph{Some problems related to the polytope illumination}},
+Ph.D. thesis, University of Calgary, January 2026.
+
+\bibitem[IS]{IS}
+I.~Ivanov and C.~Strachan,
+On the illumination of centrally symmetric cap bodies in small dimensions,
+\doi{10.1007/s00022-020-00568-x}{\emph{J. Geom.} \textbf{112} (2021), Art.~5}.
+\arx{2007.09765v1}.
+
+\bibitem[N]{N}
+M.~Nasz\'odi, A spiky ball,
+\doi{10.1112/S0025579315000406}{\emph{Mathematika} \textbf{62} (2016), 630--636}.
+\arx{1510.00782v1}.
+\end{thebibliography}
+\end{document}
